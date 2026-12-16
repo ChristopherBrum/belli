@@ -1,0 +1,13 @@
+# virtualenv: rebuilt from uv.lock
+.venv/
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+# local development database
+db.sqlite3
+# secrets and environment variables
+.env
+# collected static files, generated at deploy
+staticfiles/
+# macOS folder metadata
+.DS_Store

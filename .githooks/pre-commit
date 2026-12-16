@@ -1,0 +1,13 @@
+#!/bin/sh
+# Stop a commit that stages notable files without CHANGELOG.md.
+
+staged=$(git diff --cached --name-only)
+
+# CHANGELOG.md is staged: nothing to check.
+echo "$staged" | grep -qx 'CHANGELOG.md' && exit 0
+
+if echo "$staged" | grep -qE '^(pyproject\.toml|uv\.lock|\.python-version|belli/settings\.py)$|/migrations/|models\.py$'; then
+  echo "Notable files are staged but CHANGELOG.md is not."
+  echo "Run /changelog and stage it, or skip this check with: git commit --no-verify"
+  exit 1
+fi
